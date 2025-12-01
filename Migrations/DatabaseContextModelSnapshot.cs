@@ -64,6 +64,34 @@ namespace technova_ecommerce.Migrations
 
                     b.ToTable("Customer");
                 });
+
+            modelBuilder.Entity("technova_ecommerce.Models.Entities.Product", b =>
+                {
+                    b.Property<int>("ProductId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("product_id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("product_description");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("product_name");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("product_price");
+
+                    b.HasKey("ProductId");
+
+                    b.ToTable("Product");
+                });
 #pragma warning restore 612, 618
         }
     }
